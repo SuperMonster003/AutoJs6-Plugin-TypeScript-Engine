@@ -2,5 +2,56 @@
   "language": "English",
   "introduction": "Compile TypeScript projects for Rhino and Node.js, with semantic diagnostics and Source Maps.",
   "installation": "Install the signed APK from the official release alongside a compatible AutoJs6 host. Enable or activate TypeScript Engine in the plugin center, then run a .ts or .tsx project. Rhino works without Node.js Runtime; Node.js projects require that runtime plugin.",
-  "compatibility": "Requires Android 7 (API 24) or newer and Chrome/WebView 119 or newer. The included compiler is TypeScript 6.0.3. Native npm addons, package install lifecycle scripts and emitDecoratorMetadata are unsupported. Public distribution follows the compatible host release; the historical acceptance records do not certify every later APK. Rhino projects compile to ES2018 and keep the `class` syntax as written, so they need AutoJs6 6.8.0 or later to run. Async functions and async generators are kept as written too, with the same version requirement. With Chrome/WebView below 119, TypeScript scripts fail at once with an error naming the required and the current WebView version (since 0.7.1). Rhino scripts can use the debugging module (declared since 0.7.1), which needs AutoJs6 6.8.1 or later to run; Node.js scripts do not have it."
+  "compatibility": "Requires Android 7 (API 24) or newer and Chrome/WebView 119 or newer. The included compiler is TypeScript 6.0.3. Native npm addons, package install lifecycle scripts and emitDecoratorMetadata are unsupported. Public distribution follows the compatible host release; the historical acceptance records do not certify every later APK. Rhino projects compile to ES2018 and keep the `class` syntax as written, so they need AutoJs6 6.8.0 or later to run. Async functions and async generators are kept as written too, with the same version requirement. With Chrome/WebView below 119, TypeScript scripts fail at once with an error naming the required and the current WebView version (since 0.7.1). Rhino scripts can use the debugging module (declared since 0.7.1), which needs AutoJs6 6.8.1 or later to run; Node.js scripts do not have it.",
+  "instruction_p_what": "TypeScript Engine lets AutoJs6 run TypeScript: when you run a `.ts`, `.tsx`, `.mts` or `.cts` file, this plugin checks and compiles it with the built-in TypeScript 6.0.3, and the generated JavaScript then runs on the Rhino engine of AutoJs6 or the Node.js Runtime plugin. There is no need to run `tsc` yourself.",
+  "instruction_h3_start": "Getting started",
+  "instruction_start_steps": [
+    "Enable this plugin in the AutoJs6 Plugin Center.",
+    "Create a file ending in `.ts` in AutoJs6 and write TypeScript code in it; see the example below.",
+    "Run the file as usual. After a successful compilation the script runs on the Rhino engine; when compilation fails, diagnostics with file locations are shown and no old output runs."
+  ],
+  "instruction_h3_features": "Main features",
+  "instruction_features": [
+    "**Type checking**: type and syntax errors are reported at compile time, and the script does not run while errors remain.",
+    "**Rhino and Node.js**: plain scripts and projects run on the Rhino engine of AutoJs6; projects that declare `\"type\": \"node\"` run on the Node.js Runtime plugin, with ES modules and top-level `await`.",
+    "**TSX UI**: Rhino projects can build AutoJs6 UIs in `.tsx` files (with `\"ui\";` on the first line).",
+    "**Source locations**: compile diagnostics and runtime stack traces point to the TypeScript source, not to the generated JavaScript.",
+    "**Project settings**: `tsconfig.json` at the project root can set compiler options such as `strict`, `target` and `paths`."
+  ],
+  "instruction_h3_script": "Using it in scripts",
+  "instruction_p_script": "A minimal script, for example `hello.ts`:",
+  "instruction_p_script_project": "A multi-file project points its entry to a `.ts` file in `project.json`; adding `\"type\": \"node\"` runs it on the Node.js Runtime plugin instead:",
+  "instruction_script_notes": [
+    "Rhino scripts target ES2018, and `class` and async functions are emitted as they are, so they need AutoJs6 6.8.0 or later to run.",
+    "Do not set `module`, `moduleResolution`, `outDir`, `sourceMap`, `noEmit` or `types` in `tsconfig.json`; this plugin manages them.",
+    "Node.js projects do not support `.tsx`; npm packages that need native compilation (addons) or have install scripts are not supported.",
+    "Each compilation lasts at most 30 seconds by default."
+  ],
+  "instruction_h3_requirements": "Requirements",
+  "instruction_requirements": [
+    "Android 7.0 or later and AutoJs6 6.8.0 or later.",
+    "Chrome or Android System WebView 119 or later, because the compiler runs in WebView.",
+    "The Node.js Runtime plugin is needed for Node.js projects; Rhino scripts do not need it.",
+    "AutoJs6 and this plugin must be signed with the same signature."
+  ],
+  "instruction_h3_faq": "FAQ",
+  "instruction_faq": [
+    {
+      "q": "The run reports `ERR_AUTOJS6_TYPESCRIPT_COMPILER_UNAVAILABLE`",
+      "a": "The compiler could not start. The most common cause is a WebView older than 119, and then the console states the required and the current versions. Update Android System WebView or Chrome from the app store and try again."
+    },
+    {
+      "q": "The run reports `ERR_AUTOJS6_TYPESCRIPT_COMPILATION_DIAGNOSTICS`",
+      "a": "The source has type or syntax errors, so nothing ran. Fix them using the file name, line, column and TS number in the diagnostics, then run again."
+    },
+    {
+      "q": "The run reports `ERR_AUTOJS6_TYPESCRIPT_COMPILER_REQUIRED`",
+      "a": "AutoJs6 got no compile result: this plugin is not installed, not enabled, or does not match the AutoJs6 version. Enable this plugin in the Plugin Center and make sure both come from the same release source."
+    },
+    {
+      "q": "The run reports `ERR_AUTOJS6_TYPESCRIPT_COMPILATION_TIMEOUT`",
+      "a": "Compilation went over its time limit (30 seconds by default). Look for overly complex types, or reduce the files the project compiles."
+    }
+  ],
+  "instruction_p_more": "See the [quick start (Simplified Chinese)]({{ repo_url }}/blob/master/docs/user/QUICK_START.md) and the [error code list (Simplified Chinese)]({{ repo_url }}/blob/master/docs/user/ERRORS.md) for project types, settings and error codes, and the [project homepage]({{ repo_url }}) for more information."
 }

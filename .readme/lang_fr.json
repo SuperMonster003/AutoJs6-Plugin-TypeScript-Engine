@@ -2,5 +2,56 @@
   "language": "Français",
   "introduction": "Compile des projets TypeScript pour Rhino et Node.js avec diagnostics sémantiques et Source Maps.",
   "installation": "Installez le fichier APK signé officiel avec un hôte AutoJs6 compatible. Activez TypeScript Engine dans le centre des extensions, puis exécutez un projet .ts ou .tsx. Rhino fonctionne sans Node.js Runtime; les projets Node.js nécessitent cette extension.",
-  "compatibility": "Nécessite Android 7 (API 24) et Chrome/WebView 119 ou versions ultérieures. Le compilateur inclus est TypeScript 6.0.3. Les addons npm natifs, scripts de cycle d’installation et emitDecoratorMetadata ne sont pas pris en charge. La diffusion publique suit celle de l’hôte compatible; les essais historiques ne valident pas chaque APK ultérieur. Les projets Rhino sont compilés vers ES2018 et conservent la syntaxe `class` telle quelle: leur exécution nécessite AutoJs6 6.8.0 ou ultérieur. Les fonctions async et les générateurs async sont également conservés tels quels, avec la même exigence de version. Avec Chrome/WebView antérieur à 119, les scripts TypeScript échouent immédiatement avec une erreur indiquant la version de WebView requise et la version actuelle (depuis 0.7.1). Les scripts Rhino peuvent utiliser le module debugging (déclaré depuis 0.7.1), dont l'exécution nécessite AutoJs6 6.8.1 ou ultérieur; les scripts Node.js ne l'ont pas."
+  "compatibility": "Nécessite Android 7 (API 24) et Chrome/WebView 119 ou versions ultérieures. Le compilateur inclus est TypeScript 6.0.3. Les addons npm natifs, scripts de cycle d’installation et emitDecoratorMetadata ne sont pas pris en charge. La diffusion publique suit celle de l’hôte compatible; les essais historiques ne valident pas chaque APK ultérieur. Les projets Rhino sont compilés vers ES2018 et conservent la syntaxe `class` telle quelle: leur exécution nécessite AutoJs6 6.8.0 ou ultérieur. Les fonctions async et les générateurs async sont également conservés tels quels, avec la même exigence de version. Avec Chrome/WebView antérieur à 119, les scripts TypeScript échouent immédiatement avec une erreur indiquant la version de WebView requise et la version actuelle (depuis 0.7.1). Les scripts Rhino peuvent utiliser le module debugging (déclaré depuis 0.7.1), dont l'exécution nécessite AutoJs6 6.8.1 ou ultérieur; les scripts Node.js ne l'ont pas.",
+  "instruction_p_what": "TypeScript Engine permet à AutoJs6 d'exécuter du TypeScript: quand vous exécutez un fichier `.ts`, `.tsx`, `.mts` ou `.cts`, ce plugin le vérifie et le compile avec TypeScript 6.0.3 intégré, puis le JavaScript produit s'exécute sur le moteur Rhino d'AutoJs6 ou avec le plugin Node.js Runtime. Inutile de lancer `tsc` vous-même.",
+  "instruction_h3_start": "Prise en main",
+  "instruction_start_steps": [
+    "Activez ce plugin dans le Centre des plugins d'AutoJs6.",
+    "Créez dans AutoJs6 un fichier qui se termine par `.ts` et écrivez-y du code TypeScript; voir l'exemple ci-dessous.",
+    "Exécutez le fichier comme d'habitude. Après une compilation réussie, le script s'exécute sur le moteur Rhino; en cas d'échec, des diagnostics avec l'emplacement des fichiers s'affichent et aucun ancien résultat n'est exécuté."
+  ],
+  "instruction_h3_features": "Fonctionnalités principales",
+  "instruction_features": [
+    "**Vérification des types**: les erreurs de type et de syntaxe sont signalées à la compilation, et le script ne s'exécute pas tant qu'il en reste.",
+    "**Rhino et Node.js**: les scripts et projets ordinaires s'exécutent sur le moteur Rhino d'AutoJs6; les projets qui déclarent `\"type\": \"node\"` s'exécutent avec le plugin Node.js Runtime, avec les modules ES et le `await` de premier niveau.",
+    "**Interface TSX**: les projets Rhino peuvent écrire des interfaces AutoJs6 dans des fichiers `.tsx` (avec `\"ui\";` sur la première ligne).",
+    "**Emplacements dans la source**: les diagnostics de compilation et les piles d'appels à l'exécution renvoient à la source TypeScript, et non au JavaScript produit.",
+    "**Réglages du projet**: le fichier `tsconfig.json` à la racine du projet peut définir des options de compilation comme `strict`, `target` et `paths`."
+  ],
+  "instruction_h3_script": "Utilisation dans les scripts",
+  "instruction_p_script": "Un script minimal, par exemple `hello.ts`:",
+  "instruction_p_script_project": "Un projet à plusieurs fichiers indique son entrée `.ts` dans `project.json`; ajouter `\"type\": \"node\"` le fait exécuter par le plugin Node.js Runtime:",
+  "instruction_script_notes": [
+    "Les scripts Rhino ciblent ES2018, et `class` et les fonctions async sont émis tels quels; leur exécution demande AutoJs6 6.8.0 ou version ultérieure.",
+    "Ne définissez pas `module`, `moduleResolution`, `outDir`, `sourceMap`, `noEmit` ni `types` dans `tsconfig.json`: ce plugin les gère.",
+    "Les projets Node.js ne prennent pas en charge `.tsx`; les packages npm qui demandent une compilation native (addons) ou ont des scripts d'installation ne sont pas pris en charge.",
+    "Chaque compilation dure au plus 30 secondes par défaut."
+  ],
+  "instruction_h3_requirements": "Prérequis",
+  "instruction_requirements": [
+    "Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.",
+    "Chrome ou Android System WebView 119 ou version ultérieure, car le compilateur s'exécute dans WebView.",
+    "Le plugin Node.js Runtime est nécessaire pour les projets Node.js; les scripts Rhino n'en ont pas besoin.",
+    "AutoJs6 et ce plugin doivent être signés avec la même signature."
+  ],
+  "instruction_h3_faq": "Questions fréquentes",
+  "instruction_faq": [
+    {
+      "q": "L'exécution signale `ERR_AUTOJS6_TYPESCRIPT_COMPILER_UNAVAILABLE`",
+      "a": "Le compilateur n'a pas pu démarrer. La cause la plus fréquente est une WebView antérieure à 119; la console indique alors la version requise et la version actuelle. Mettez à jour Android System WebView ou Chrome depuis la boutique d'applications, puis réessayez."
+    },
+    {
+      "q": "L'exécution signale `ERR_AUTOJS6_TYPESCRIPT_COMPILATION_DIAGNOSTICS`",
+      "a": "La source contient des erreurs de type ou de syntaxe, donc rien n'a été exécuté. Corrigez-les d'après le nom de fichier, la ligne, la colonne et le numéro TS des diagnostics, puis relancez."
+    },
+    {
+      "q": "L'exécution signale `ERR_AUTOJS6_TYPESCRIPT_COMPILER_REQUIRED`",
+      "a": "AutoJs6 n'a reçu aucun résultat de compilation: ce plugin n'est pas installé, pas activé ou ne correspond pas à la version d'AutoJs6. Activez ce plugin dans le Centre des plugins et vérifiez que les deux proviennent de la même source de publication."
+    },
+    {
+      "q": "L'exécution signale `ERR_AUTOJS6_TYPESCRIPT_COMPILATION_TIMEOUT`",
+      "a": "La compilation a dépassé son délai (30 secondes par défaut). Cherchez des types trop complexes ou réduisez les fichiers compilés par le projet."
+    }
+  ],
+  "instruction_p_more": "Les types de projet, les réglages et les codes d'erreur sont décrits dans le [démarrage rapide (chinois simplifié)]({{ repo_url }}/blob/master/docs/user/QUICK_START.md) et la [liste des codes d'erreur (chinois simplifié)]({{ repo_url }}/blob/master/docs/user/ERRORS.md); pour plus d'informations, voir la [page du projet]({{ repo_url }})."
 }

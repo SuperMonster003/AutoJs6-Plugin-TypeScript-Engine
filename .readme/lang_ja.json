@@ -2,5 +2,56 @@
   "language": "日本語",
   "introduction": "TypeScript プロジェクトを Rhino と Node.js 向けにコンパイルし, 意味診断と Source Map を提供します.",
   "installation": "互換性のある AutoJs6 と公式リリースの署名済み APK をインストールします. プラグインセンターで TypeScript Engine を有効化し, .ts または .tsx プロジェクトを実行します. Rhino に Node.js Runtime は不要ですが, Node.js プロジェクトには必要です.",
-  "compatibility": "Android 7 (API 24) 以降および Chrome/WebView 119 以降が必要です. TypeScript 6.0.3 を同梱しています. native npm addon, パッケージインストールスクリプト, emitDecoratorMetadata は非対応です. 公開配布は対応ホストのリリースに合わせます. 過去の検証は後続 APK の合格を意味しません. Rhino プロジェクトのコンパイルターゲットは ES2018 で `class` 構文はそのまま出力されるため, 実行には AutoJs6 6.8.0 以降が必要です. async 関数と async ジェネレーターも同様にそのまま出力され, 必要なバージョンも同じです. Chrome/WebView が 119 未満の場合, TypeScript スクリプトは必要なバージョンと現在の WebView バージョンを示すエラーですぐに失敗します (0.7.1 以降). Rhino スクリプトでは debugging モジュールを使用できます (0.7.1 以降で宣言), 実行には AutoJs6 6.8.1 以降が必要です. Node.js スクリプトにはこのモジュールがありません."
+  "compatibility": "Android 7 (API 24) 以降および Chrome/WebView 119 以降が必要です. TypeScript 6.0.3 を同梱しています. native npm addon, パッケージインストールスクリプト, emitDecoratorMetadata は非対応です. 公開配布は対応ホストのリリースに合わせます. 過去の検証は後続 APK の合格を意味しません. Rhino プロジェクトのコンパイルターゲットは ES2018 で `class` 構文はそのまま出力されるため, 実行には AutoJs6 6.8.0 以降が必要です. async 関数と async ジェネレーターも同様にそのまま出力され, 必要なバージョンも同じです. Chrome/WebView が 119 未満の場合, TypeScript スクリプトは必要なバージョンと現在の WebView バージョンを示すエラーですぐに失敗します (0.7.1 以降). Rhino スクリプトでは debugging モジュールを使用できます (0.7.1 以降で宣言), 実行には AutoJs6 6.8.1 以降が必要です. Node.js スクリプトにはこのモジュールがありません.",
+  "instruction_p_what": "TypeScript Engine は AutoJs6 で TypeScript を実行できるようにします. `.ts`, `.tsx`, `.mts`, `.cts` ファイルを実行すると, 本プラグインが内蔵の TypeScript 6.0.3 でソースコードを検査してコンパイルし, 生成された JavaScript を AutoJs6 の Rhino エンジンまたは Node.js Runtime プラグインが実行します. `tsc` を自分で実行する必要はありません.",
+  "instruction_h3_start": "はじめに",
+  "instruction_start_steps": [
+    "AutoJs6 のプラグインセンターで本プラグインを有効にします.",
+    "AutoJs6 で `.ts` で終わるファイルを新規作成し, TypeScript のコードを書きます. 例は下記を参照してください.",
+    "いつも通りファイルを実行します. コンパイルに成功するとスクリプトは Rhino エンジンで実行されます. コンパイルに失敗したときはファイルの位置付きの診断が表示され, 古い結果は実行されません."
+  ],
+  "instruction_h3_features": "主な機能",
+  "instruction_features": [
+    "**型チェック**: 型エラーと構文エラーをコンパイル時に報告し, エラーがある間はスクリプトを実行しません.",
+    "**Rhino と Node.js**: 通常のスクリプトとプロジェクトは AutoJs6 の Rhino エンジンで実行されます. `\"type\": \"node\"` を宣言したプロジェクトは Node.js Runtime プラグインで実行され, ES module とトップレベルの `await` が使えます.",
+    "**TSX による UI**: Rhino プロジェクトでは `.tsx` ファイルで AutoJs6 の UI を書けます (1 行目に `\"ui\";` を書きます).",
+    "**ソースの位置を表示**: コンパイルの診断と実行時のスタックトレースは, 生成された JavaScript ではなく TypeScript ソースの位置を指します.",
+    "**プロジェクトの設定**: プロジェクトのルートにある `tsconfig.json` で `strict`, `target`, `paths` などのコンパイラオプションを設定できます."
+  ],
+  "instruction_h3_script": "スクリプトでの使い方",
+  "instruction_p_script": "最小のスクリプトの例 (`hello.ts`):",
+  "instruction_p_script_project": "複数ファイルのプロジェクトでは `project.json` でエントリーを `.ts` ファイルに指定します. `\"type\": \"node\"` を加えると Node.js Runtime プラグインで実行されます:",
+  "instruction_script_notes": [
+    "Rhino スクリプトは ES2018 を対象にコンパイルされ, `class` と async 関数はそのまま出力されるため, 実行には AutoJs6 6.8.0 以降が必要です.",
+    "`tsconfig.json` で `module`, `moduleResolution`, `outDir`, `sourceMap`, `noEmit`, `types` は設定しないでください. これらは本プラグインが管理します.",
+    "Node.js プロジェクトは `.tsx` に対応しません. ネイティブのビルドが必要な npm パッケージ (addon) とインストールスクリプトを持つ npm パッケージには対応しません.",
+    "1 回のコンパイルは既定で最長 30 秒です."
+  ],
+  "instruction_h3_requirements": "動作要件",
+  "instruction_requirements": [
+    "Android 7.0 以降, AutoJs6 6.8.0 以降.",
+    "コンパイラは WebView で動くため, Chrome または Android System WebView 119 以降が必要です.",
+    "Node.js プロジェクトの実行には Node.js Runtime プラグインが必要です. Rhino スクリプトには不要です.",
+    "AutoJs6 と本プラグインは同じ署名である必要があります."
+  ],
+  "instruction_h3_faq": "よくある質問",
+  "instruction_faq": [
+    {
+      "q": "実行時に `ERR_AUTOJS6_TYPESCRIPT_COMPILER_UNAVAILABLE` と表示される",
+      "a": "コンパイラを起動できませんでした. 最も多い原因は WebView が 119 より古いことで, その場合はコンソールに必要なバージョンと現在のバージョンが表示されます. アプリストアで Android System WebView または Chrome を更新してから, もう一度お試しください."
+    },
+    {
+      "q": "実行時に `ERR_AUTOJS6_TYPESCRIPT_COMPILATION_DIAGNOSTICS` と表示される",
+      "a": "ソースコードに型または構文のエラーがあるため, 実行されませんでした. 診断に示されたファイル名, 行, 列, TS 番号をもとに修正してから, もう一度実行してください."
+    },
+    {
+      "q": "実行時に `ERR_AUTOJS6_TYPESCRIPT_COMPILER_REQUIRED` と表示される",
+      "a": "AutoJs6 がコンパイル結果を受け取れませんでした. 本プラグインがインストールされていないか, 有効になっていないか, AutoJs6 のバージョンと合っていません. プラグインセンターで本プラグインを有効にし, 両者が同じ配布元から入手したものか確認してください."
+    },
+    {
+      "q": "実行時に `ERR_AUTOJS6_TYPESCRIPT_COMPILATION_TIMEOUT` と表示される",
+      "a": "コンパイルが制限時間 (既定 30 秒) を超えました. 複雑すぎる型がないか確認するか, プロジェクトでコンパイルするファイルを減らしてください."
+    }
+  ],
+  "instruction_p_more": "プロジェクトの種類, 設定, エラーコードは [クイックスタート (簡体字中国語)]({{ repo_url }}/blob/master/docs/user/QUICK_START.md) と [エラーコード一覧 (簡体字中国語)]({{ repo_url }}/blob/master/docs/user/ERRORS.md) を, その他の情報は [プロジェクトページ]({{ repo_url }}) を参照してください."
 }
