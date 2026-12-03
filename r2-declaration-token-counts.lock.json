@@ -705,7 +705,7 @@
       "tokenCount": 546
     },
     "/declarations/rhino/compose.d.ts": {
-      "sha256": "db5ec62ae198b6d520082b3ee277fb7fc075047b3ccc1b89bf08b83991e22b2c",
+      "sha256": "8c809e52fb4d33da7d54f98754139a4de72c2d0b5962ea77c9918184cb99ee3d",
       "tokenCount": 509
     },
     "/declarations/rhino/console.d.ts": {
@@ -721,7 +721,7 @@
       "tokenCount": 699
     },
     "/declarations/rhino/debugging.d.ts": {
-      "sha256": "708e9b652c1096a33b07f1d70a1f36a908673f80be1dc71f5b17e020925e1e71",
+      "sha256": "75e52620bc028dbe5c7be9b6d91cc31fb95ff8cab3233231e69576be8b694024",
       "tokenCount": 264
     },
     "/declarations/rhino/device.d.ts": {

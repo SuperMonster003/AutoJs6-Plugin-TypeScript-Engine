@@ -1,5 +1,13 @@
 # R2-M2-C8 Declaration Profile Layering
 
+> **Documentation links (2026-12-03, 0.7.2).** The `@see` links of the Compose and
+> debugging supplements moved from `docs.autojs6.com` to
+> `supermonster003.github.io/AutoJs6-Documentation` (the two `source.json` files were
+> synced again). Only bytes changed: the Rhino layer is 54 files / 998123 bytes, common +
+> Rhino is 162 files / 4782881 bytes, the manifest still owns 119 files and the generator
+> stays revision 8. The token lock, the quota fixture and its JVM / Gradle assertions
+> follow.
+>
 > **Debugging module (2026-11-17, 0.7.1).** AutoJs6 6.8.1 adds the global
 > `debugging` / `$debugging` module for Rhino scripts (3-Probe Debugger). No npm release
 > of `@sm003/autojs6-dts` declares it (the latest npm release is 4.87.0), so a second
