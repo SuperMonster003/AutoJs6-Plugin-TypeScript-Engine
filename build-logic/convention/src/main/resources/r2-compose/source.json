@@ -1,11 +1,11 @@
 {
   "sourceRepository": "https://github.com/SuperMonster003/AutoJs6-TypeScript-Declarations",
-  "sourceVersion": "4.36.0",
-  "sourceCommit": "5102e03ec1635561e6f4a63c75a979f8a5b41cf6",
+  "sourceVersion": "4.88.0",
+  "sourceCommit": "742f1ada29c95e5ff83e83605994680c3a4301c2",
   "distribution": "local integration snapshot, not an npm release",
   "license": "MPL-2.0",
   "files": {
-    "aj6-int-compose.d.ts": "ca0952148a87a7b027e880b9fc2968ebe27c1697ba0467608041ba2647e863a1",
+    "aj6-int-compose.d.ts": "67c6a2ab86df9c582551c99bcbd209918f65dfa07ac743c8b6fe75a26bb731a0",
     "compose-jsx.d.ts": "eb4eb20497e51faea04ee688e3818241fb73d99698778f43a8efc8511ea19b41"
   }
 }

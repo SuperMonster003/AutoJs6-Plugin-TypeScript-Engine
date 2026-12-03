@@ -94,7 +94,7 @@ Rhino profile 继续使用 classic JSX 的 `__autojs6Tsx` 与 `__autojs6TsxFragm
 `declare const compose: any` 或复制测试声明来通过编译.
 
 完整组件, 插槽, 回调与生命周期说明见
-[Compose UI 模块参考](https://docs.autojs6.com/#/compose).
+[Compose UI 模块参考](https://supermonster003.github.io/AutoJs6-Documentation/#/compose).
 
 与已有 XML UI 互嵌需要 TypeScript Engine `0.6.5`, AutoJs6 `6.8.0` / `5320`
 及支持 `android-view-interop-v1` 的 Compose UI `1.1.0` 渲染器. XML 树中的空
