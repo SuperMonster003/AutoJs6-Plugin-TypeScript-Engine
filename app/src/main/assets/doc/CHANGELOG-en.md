@@ -4,6 +4,14 @@
 
 ******
 
+# v0.7.2
+
+###### 2026/12/03
+
+* `Feature` Instructions in Plugin Center, in five parts: getting started, main features, using it in scripts, requirements and FAQ
+* `Improvement` Links to the AutoJs6 documentation in the built-in TypeScript declarations for Rhino scripts and in the configuration document now point to GitHub Pages (supermonster003.github.io/AutoJs6-Documentation)
+* `Dependency` Upgraded AutoJs6 TypeScript Declarations (@sm003/autojs6-dts) version 2.1.3 -> 4.88.0
+
 # v0.7.1
 
 ###### 2026/11/17

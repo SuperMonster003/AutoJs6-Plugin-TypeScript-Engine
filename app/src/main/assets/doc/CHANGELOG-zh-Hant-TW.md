@@ -4,6 +4,14 @@
 
 ******
 
+# v0.7.2
+
+###### 2026/12/03
+
+* `新增` 外掛中心使用說明, 分為開始使用, 主要功能, 在指令碼中使用, 執行需求與常見問題五部分
+* `改善` Rhino 指令碼內建的 TypeScript 宣告與設定文件中的 AutoJs6 文件連結改為 GitHub Pages 上的位址 (supermonster003.github.io/AutoJs6-Documentation)
+* `依賴` 升級 AutoJs6 TypeScript 宣告 (@sm003/autojs6-dts) 版本 2.1.3 -> 4.88.0
+
 # v0.7.1
 
 ###### 2026/11/17

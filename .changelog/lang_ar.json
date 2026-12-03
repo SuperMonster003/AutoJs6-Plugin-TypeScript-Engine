@@ -6,6 +6,18 @@
   "changelog_label_improvement": "تحسين",
   "changelog_label_dependency": "تبعية",
   "$data": {
+    "v0.7.2": {
+      "released_date": "2026/12/03",
+      "feature": [
+        "تعليمات الاستخدام في مركز الإضافات في خمسة أقسام: البدء, والميزات الرئيسية, والاستخدام في السكربتات, والمتطلبات, والأسئلة الشائعة"
+      ],
+      "improvement": [
+        "روابط وثائق AutoJs6 في تصريحات TypeScript المدمجة لسكربتات Rhino وفي مستند الإعدادات تشير الآن إلى GitHub Pages (supermonster003.github.io/AutoJs6-Documentation)"
+      ],
+      "dependency": [
+        "ترقية AutoJs6 TypeScript Declarations (@sm003/autojs6-dts) الإصدار 2.1.3 -> 4.88.0"
+      ]
+    },
     "v0.7.1": {
       "released_date": "2026/11/17",
       "improvement": [

@@ -6,6 +6,18 @@
   "changelog_label_improvement": "Улучшение",
   "changelog_label_dependency": "Зависимость",
   "$data": {
+    "v0.7.2": {
+      "released_date": "2026/12/03",
+      "feature": [
+        "Инструкция в центре плагинов из пяти частей: начало работы, основные возможности, использование в скриптах, требования и частые вопросы"
+      ],
+      "improvement": [
+        "Ссылки на документацию AutoJs6 во встроенных TypeScript-объявлениях для скриптов Rhino и в документе о настройке теперь ведут на GitHub Pages (supermonster003.github.io/AutoJs6-Documentation)"
+      ],
+      "dependency": [
+        "Обновлено AutoJs6 TypeScript Declarations (@sm003/autojs6-dts) версия 2.1.3 -> 4.88.0"
+      ]
+    },
     "v0.7.1": {
       "released_date": "2026/11/17",
       "improvement": [

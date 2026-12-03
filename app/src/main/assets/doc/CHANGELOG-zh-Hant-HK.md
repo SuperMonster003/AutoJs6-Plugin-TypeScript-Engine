@@ -4,6 +4,14 @@
 
 ******
 
+# v0.7.2
+
+###### 2026/12/03
+
+* `新增` 插件中心使用說明, 分為開始使用, 主要功能, 在腳本中使用, 運行要求與常見問題五部分
+* `優化` Rhino 腳本內建的 TypeScript 聲明與配置文檔中的 AutoJs6 文檔連結改為 GitHub Pages 上的地址 (supermonster003.github.io/AutoJs6-Documentation)
+* `依賴` 升級 AutoJs6 TypeScript 聲明 (@sm003/autojs6-dts) 版本 2.1.3 -> 4.88.0
+
 # v0.7.1
 
 ###### 2026/11/17

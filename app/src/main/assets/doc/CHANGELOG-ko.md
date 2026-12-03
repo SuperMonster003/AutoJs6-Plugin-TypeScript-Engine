@@ -4,6 +4,14 @@
 
 ******
 
+# v0.7.2
+
+###### 2026/12/03
+
+* `추가` 플러그인 센터의 사용 설명 (시작하기, 주요 기능, 스크립트에서 사용하기, 요구 사항, 자주 묻는 질문의 다섯 부분)
+* `개선` Rhino 스크립트용 내장 TypeScript 선언과 설정 문서에 있는 AutoJs6 문서 링크를 GitHub Pages 주소 (supermonster003.github.io/AutoJs6-Documentation) 로 변경
+* `의존성` AutoJs6 TypeScript 선언 (@sm003/autojs6-dts) 버전 2.1.3 -> 4.88.0 업그레이드
+
 # v0.7.1
 
 ###### 2026/11/17
