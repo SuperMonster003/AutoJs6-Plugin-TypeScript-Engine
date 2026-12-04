@@ -6,7 +6,7 @@
 
 # v0.7.2
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `Feature` Instructions in Plugin Center, in five parts: getting started, main features, using it in scripts, requirements and FAQ
 * `Fix` Rhino TypeScript scripts failing to compile (cannot find name) when they use globals such as ai, imgui, pdf and sqlite; these globals are now typed as any, without type checking

@@ -7,7 +7,7 @@
   "changelog_label_dependency": "依存関係",
   "$data": {
     "v0.7.2": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/05",
       "feature": [
         "プラグインセンターの使い方の説明 (はじめに, 主な機能, スクリプトでの使い方, 動作要件, よくある質問の 5 部構成)"
       ],

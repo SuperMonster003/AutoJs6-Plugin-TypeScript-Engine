@@ -7,7 +7,7 @@
   "changelog_label_dependency": "依赖",
   "$data": {
     "v0.7.2": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/05",
       "feature": [
         "插件中心使用说明, 分为开始使用, 主要功能, 在脚本中使用, 运行要求与常见问题五部分"
       ],

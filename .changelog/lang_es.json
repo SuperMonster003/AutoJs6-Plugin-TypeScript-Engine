@@ -7,7 +7,7 @@
   "changelog_label_dependency": "Dependencia",
   "$data": {
     "v0.7.2": {
-      "released_date": "2026/12/03",
+      "released_date": "2026/12/05",
       "feature": [
         "Instrucciones en el Centro de plugins, en cinco partes: primeros pasos, funciones principales, uso en scripts, requisitos y preguntas frecuentes"
       ],

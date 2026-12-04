@@ -6,7 +6,7 @@
 
 # v0.7.2
 
-###### 2026/12/03
+###### 2026/12/05
 
 * `Fonctionnalité` Instructions dans le Centre des plugins, en cinq parties: prise en main, fonctionnalités principales, utilisation dans les scripts, prérequis et questions fréquentes
 * `Correction` Échec de compilation (nom introuvable) des scripts TypeScript Rhino utilisant des objets globaux comme ai, imgui, pdf ou sqlite; ces objets sont désormais typés any, sans vérification de type
