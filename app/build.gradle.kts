@@ -594,7 +594,7 @@ val downloadR2DeclarationDistributionTarball =
         lockFile.set(r2DeclarationDistributionLockFile)
         tarballFile.set(
             layout.buildDirectory.file(
-                "downloads/r2-declarations/autojs6-dts-2.1.3.tgz",
+                "downloads/r2-declarations/autojs6-dts-4.88.0.tgz",
             ),
         )
     }
@@ -10886,7 +10886,7 @@ val verifyR2M3D1OrdinaryInputQuotaFixture =
             val profileOccupancy = fixture["profileDeclarationOccupancy"] as
                 List<Map<String, Any?>>
             val expectedProfileOccupancy = linkedMapOf(
-                "rhino" to listOf(54L, 998_123L, 162L, 4_782_881L),
+                "rhino" to listOf(54L, 1_215_704L, 162L, 5_000_462L),
                 "node" to listOf(59L, 246_572L, 167L, 4_031_330L),
             )
             check(
@@ -11342,7 +11342,7 @@ val verifyR2M3D1OrdinaryInputQuotaFixture =
             logger.lifecycle(
                 "T1-1 ordinary input quota verified: revision 3 caller=4096 files, " +
                     "8 MiB single, 64 MiB total; revision 2 remains compatible; " +
-                    "Rhino declarations=162/4782881 and Node declarations=167/4031330 " +
+                    "Rhino declarations=162/5000462 and Node declarations=167/4031330 " +
                     "remain outside caller accounting; the ordinary no-dependency envelope " +
                     "retains one metadata entry, 512 KiB expanded, and 1 MiB container overhead; " +
                     "combined dependency transport=12289 files, 132 MiB expanded, " +

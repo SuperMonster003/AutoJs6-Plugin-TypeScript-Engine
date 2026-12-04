@@ -11,6 +11,9 @@
       "feature": [
         "Instrucciones en el Centro de plugins, en cinco partes: primeros pasos, funciones principales, uso en scripts, requisitos y preguntas frecuentes"
       ],
+      "fix": [
+        "Fallo de compilación (no se encuentra el nombre) de los scripts TypeScript de Rhino que usan objetos globales como ai, imgui, pdf o sqlite; estos objetos ahora se tratan como any, sin comprobación de tipos"
+      ],
       "improvement": [
         "Los enlaces a la documentación de AutoJs6 en las declaraciones TypeScript integradas para scripts Rhino y en el documento de configuración apuntan ahora a GitHub Pages (supermonster003.github.io/AutoJs6-Documentation)"
       ],

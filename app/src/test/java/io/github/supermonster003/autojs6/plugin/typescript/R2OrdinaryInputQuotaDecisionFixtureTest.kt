@@ -130,9 +130,9 @@ class R2OrdinaryInputQuotaDecisionFixtureTest {
         }
         val rhino = profiles.single { profile -> profile.string("profile") == "rhino" }
         assertEquals(54, rhino.int("profileFiles"))
-        assertEquals(998_123L, rhino.long("profileBytes"))
+        assertEquals(1_215_704L, rhino.long("profileBytes"))
         assertEquals(162, rhino.int("occupiedFiles"))
-        assertEquals(4_782_881L, rhino.long("occupiedBytes"))
+        assertEquals(5_000_462L, rhino.long("occupiedBytes"))
         assertEquals(4_096, rhino.int("maximumCallerFilesBeforeOptionalMetadata"))
         assertEquals(67_108_864L, rhino.long("maximumCallerBytesBeforeOptionalMetadata"))
 

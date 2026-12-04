@@ -9,6 +9,7 @@
 ###### 2026/12/03
 
 * `추가` 플러그인 센터의 사용 설명 (시작하기, 주요 기능, 스크립트에서 사용하기, 요구 사항, 자주 묻는 질문의 다섯 부분)
+* `수정` Rhino TypeScript 스크립트에서 ai, imgui, pdf, sqlite 등의 전역 객체를 사용하면 컴파일에 실패하는 (이름을 찾을 수 없음) 문제 해결, 이 객체들은 이제 any로 처리되며 타입 검사는 하지 않음
 * `개선` Rhino 스크립트용 내장 TypeScript 선언과 설정 문서에 있는 AutoJs6 문서 링크를 GitHub Pages 주소 (supermonster003.github.io/AutoJs6-Documentation) 로 변경
 * `의존성` AutoJs6 TypeScript 선언 (@sm003/autojs6-dts) 버전 2.1.3 -> 4.88.0 업그레이드
 

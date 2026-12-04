@@ -1,5 +1,22 @@
 # R2-M2-C8 Declaration Profile Layering
 
+> **Conversion v3 (2026-12-03, 0.7.2).** The public lock moves from 2.1.3 to
+> `@sm003/autojs6-dts@4.88.0`, which declares Compose and the AutoJs6 6.8.1
+> `debugging` / `$debugging` module itself. Conversion `autojs6-rhino-modules-v3`
+> (generator revision 8 -> 9) projects 52 modules of `declarations/autojs6/` (the
+> list gains `aj6-int-compose.d.ts` and `aj6-int-debugging.d.ts`), builds
+> `compose-jsx.d.ts` from the three Compose regions of the same package's
+> `aj6-jsx-element-extension.d.ts` and adds `index.d.ts`. The two plugin-bundled
+> supplements (`r2-compose/`, `r2-debugging/`) and their sync scripts are removed, so
+> every Rhino declaration comes from the locked tarball. The 2.1.3 transforms for
+> `Array`, the typed arrays and `Error` are dropped because 4.88.0 no longer
+> redeclares those builtins; the generator now fails if they come back. Globals of
+> `init.d.ts` whose modules are not in the list (for example `ai`, `imgui`, `pdf`,
+> `sqlite`) stay `any`: Rhino scripts that use them compile instead of failing with
+> TS2304, without type checking. The Rhino layer is 54 files / 1215704 bytes (62452
+> tokens, largest file 8003); common + Rhino is 162 files / 5000462 bytes, and the
+> manifest still owns 119 files. The Node profile is unchanged.
+>
 > **Documentation links (2026-12-03, 0.7.2).** The `@see` links of the Compose and
 > debugging supplements moved from `docs.autojs6.com` to
 > `supermonster003.github.io/AutoJs6-Documentation` (the two `source.json` files were

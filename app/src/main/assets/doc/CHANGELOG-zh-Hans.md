@@ -9,6 +9,7 @@
 ###### 2026/12/03
 
 * `新增` 插件中心使用说明, 分为开始使用, 主要功能, 在脚本中使用, 运行要求与常见问题五部分
+* `修复` Rhino 的 TypeScript 脚本使用 ai, imgui, pdf, sqlite 等全局对象时编译失败 (找不到名称) 的问题, 这些对象现在按 any 处理, 不做类型检查
 * `优化` Rhino 脚本内置的 TypeScript 声明与配置文档中的 AutoJs6 文档链接改为 GitHub Pages 上的地址 (supermonster003.github.io/AutoJs6-Documentation)
 * `依赖` 升级 AutoJs6 TypeScript 声明 (@sm003/autojs6-dts) 版本 2.1.3 -> 4.88.0
 

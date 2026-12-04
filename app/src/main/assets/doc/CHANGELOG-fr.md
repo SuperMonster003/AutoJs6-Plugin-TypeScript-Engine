@@ -9,6 +9,7 @@
 ###### 2026/12/03
 
 * `Fonctionnalité` Instructions dans le Centre des plugins, en cinq parties: prise en main, fonctionnalités principales, utilisation dans les scripts, prérequis et questions fréquentes
+* `Correction` Échec de compilation (nom introuvable) des scripts TypeScript Rhino utilisant des objets globaux comme ai, imgui, pdf ou sqlite; ces objets sont désormais typés any, sans vérification de type
 * `Amélioration` Les liens vers la documentation d'AutoJs6 dans les déclarations TypeScript intégrées pour les scripts Rhino et dans le document de configuration pointent désormais vers GitHub Pages (supermonster003.github.io/AutoJs6-Documentation)
 * `Dépendance` Mise à jour de AutoJs6 TypeScript Declarations (@sm003/autojs6-dts) version 2.1.3 -> 4.88.0
 

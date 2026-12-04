@@ -669,220 +669,220 @@
       "tokenCount": 519
     },
     "/declarations/rhino/app.d.ts": {
-      "sha256": "7f1692a2e4ec24d444fb255234a77cb8bcc6df5c33912bc97fba4828f89d28d7",
-      "tokenCount": 880
+      "sha256": "7403ad157f76dd637952d908c181036acb0ada65abe116930083758ff50713e0",
+      "tokenCount": 1965
     },
     "/declarations/rhino/array-observe.d.ts": {
-      "sha256": "5846257fe23baad66f3b9ded2365629e471520e03504882e936f634eaf2d6d3f",
-      "tokenCount": 42
+      "sha256": "ba3412fa67a068a269838c54215a31b9e0c3df668d16ab09b2577eaee3c6795d",
+      "tokenCount": 39
     },
     "/declarations/rhino/arrayx.d.ts": {
-      "sha256": "6f91bfb2fa18b9164f81d16d6a5d173a7b2db076e0c0a98aa72255ef4af6440b",
-      "tokenCount": 288
+      "sha256": "5e5c61dc884b1fa49aff9c609f18c0216c53bddc11a51bcfcbee1a349cf9c24e",
+      "tokenCount": 366
     },
     "/declarations/rhino/autojs.d.ts": {
-      "sha256": "28eaab2025e0d7f9245486f2f7b9dbdf93ee2c85199c718a423ced4e37c532f5",
-      "tokenCount": 207
+      "sha256": "e75d6d71ddbaabb2c4b79995deaa652806350801f7a5d0400f7ada4d5803b51e",
+      "tokenCount": 387
     },
     "/declarations/rhino/automator.d.ts": {
-      "sha256": "f10bd24c75106a5375ecb87ecaf0dec492d5adcd842160b294de9edc86e99e3a",
-      "tokenCount": 1183
+      "sha256": "146ff47306dcacf5603d7d06872fb370c904dd0b0de373510d4daa4aa8af34e0",
+      "tokenCount": 3446
     },
     "/declarations/rhino/barcode.d.ts": {
-      "sha256": "d9cc89850949101152108eb1658a83fe5f38ee8b126b9b08eaa29f374411f72b",
-      "tokenCount": 417
+      "sha256": "b9febb2ace44a969f1178b7c8191b41c9281b3a12bf650c68411a2acfa837bf6",
+      "tokenCount": 857
     },
     "/declarations/rhino/base64.d.ts": {
-      "sha256": "92fa109ff82b53f1c38c44c36bb301ec396e724eb4507b94cc8f9addc4ecc4e5",
-      "tokenCount": 64
+      "sha256": "7408a0fb78eb92deca8a3c31648f6de1d244e2ea00f308b807515807609f6e4a",
+      "tokenCount": 96
     },
     "/declarations/rhino/colors.d.ts": {
-      "sha256": "8fb4db8be36014bed0202410cbf9b98c451a3bc2dd208e83061407137dfb67ef",
-      "tokenCount": 6839
+      "sha256": "d7721b7f9fa94c8215f8d2656bfd53467d04dcd8f0174e099453be8622c8768b",
+      "tokenCount": 8003
     },
     "/declarations/rhino/compose-jsx.d.ts": {
-      "sha256": "cba184e711c09b69f4fa33439a8eca0d518021d702815449f961f5a781d17a67",
-      "tokenCount": 546
+      "sha256": "be9af4a394d4676fe73afe77e25083d51ed62e535ad3c8384a5b1f80ba579fc5",
+      "tokenCount": 522
     },
     "/declarations/rhino/compose.d.ts": {
-      "sha256": "8c809e52fb4d33da7d54f98754139a4de72c2d0b5962ea77c9918184cb99ee3d",
+      "sha256": "717996f24ca01755e2735e145a7ccf85954c9df723f65de08fd5e9e0ebf1ebbc",
       "tokenCount": 509
     },
     "/declarations/rhino/console.d.ts": {
-      "sha256": "a2bcb22400891257f74fa579e527629e31f3e183278223932fa9a575bb5af069",
-      "tokenCount": 819
+      "sha256": "b871a75eea04a9035d15a68950d2d39019edde71b3e164053d9d7b536f43e7b3",
+      "tokenCount": 1077
     },
     "/declarations/rhino/continuation.d.ts": {
-      "sha256": "1b74a1105a46267f211fb0ad76bb343c916446f37f4d608a3abcfeee265c9b5c",
-      "tokenCount": 118
+      "sha256": "5a5f72de7656436082ae7676c5869589e85e5b6fa53a63419171c655f342e3b3",
+      "tokenCount": 105
     },
     "/declarations/rhino/crypto.d.ts": {
-      "sha256": "b8ffe828e8fd3224ac79a4977297ded8b137c7c5e59f10829ba40dc52a9f4805",
-      "tokenCount": 699
+      "sha256": "c9be76d20192312993c571417dab07353bb95a7e41262754ee8bb7e8515ada81",
+      "tokenCount": 843
     },
     "/declarations/rhino/debugging.d.ts": {
-      "sha256": "75e52620bc028dbe5c7be9b6d91cc31fb95ff8cab3233231e69576be8b694024",
-      "tokenCount": 264
+      "sha256": "fe5ce86fc33f1ce02ed0d3e0abddef7bf0b132ef1df1ac5bf02a90d6a9641e11",
+      "tokenCount": 248
     },
     "/declarations/rhino/device.d.ts": {
-      "sha256": "2eeee661046d7d2e871e7c0671b52a854be4bbac247a57fe76795c4179006b4f",
-      "tokenCount": 478
+      "sha256": "89378e85e1589cde0e73d8d6a53962c378bf558f21bfc0a177d20982ced5f9da",
+      "tokenCount": 666
     },
     "/declarations/rhino/dialogs.d.ts": {
-      "sha256": "2257e3f5c11c53084f18e069dd15975185fc9a77af5290b80ae8c0d5452c83d6",
-      "tokenCount": 1779
+      "sha256": "f81d11f01092ed68abee4f39e7a09b3814d225d59dce2a6c409f406370c62a95",
+      "tokenCount": 1888
     },
     "/declarations/rhino/engines.d.ts": {
-      "sha256": "4749fc4c6ab367868ce15cee43f2b8d9f5d8be07fbe086da80a4437e48a593c0",
-      "tokenCount": 249
+      "sha256": "1c4590a09a671cbce5e973ddd491cb7608c34166179e6992b2f7dff6251dff92",
+      "tokenCount": 267
     },
     "/declarations/rhino/events.d.ts": {
-      "sha256": "091c032029b9aa70e7e6f154b7afe8eae50c2bff2f4bb96c15444aea17717187",
-      "tokenCount": 915
+      "sha256": "bb7ed8a23e9b0ba18f09e8de8e2ef71c369c5f6cdcb57e7b3f916c10a8773b45",
+      "tokenCount": 1384
     },
     "/declarations/rhino/files.d.ts": {
-      "sha256": "cae1c1d9a6a53aaaaa426345ae09a7945b8c87979cf8d35c4fe90406f4d4f62b",
-      "tokenCount": 970
+      "sha256": "7ff423a9abdc945824e04065a489e47860a8eb62ea54516ce7e3bc25d5fa1bf6",
+      "tokenCount": 2353
     },
     "/declarations/rhino/floaty.d.ts": {
-      "sha256": "3887ea26d42c1af194ccbf4c31b972a5e4c8bf4e14705cd4d3c7fbad652f0da7",
-      "tokenCount": 147
+      "sha256": "b25b55eed201fad20b8040f1d6b357b69982dd3d7accff0e4c55a42bfe5ecf92",
+      "tokenCount": 95
     },
     "/declarations/rhino/globals.d.ts": {
-      "sha256": "499060f140604e74b19761bd6f3004edf7709fcde0c806232020675c4b764a48",
-      "tokenCount": 939
+      "sha256": "d82045a82c2ca7379a8a65486a86a71325acbd37c06e81b379c11e36f9129022",
+      "tokenCount": 1639
     },
     "/declarations/rhino/http.d.ts": {
-      "sha256": "ef2e7d89e48cad0c2e13fd3ecf52f1b173ebe49ee47f4fd7739d76d334eb0203",
-      "tokenCount": 1188
+      "sha256": "13e92ec8634fd66cea89e7262cb118e78f888271278bbf32c99377b1a92db6f6",
+      "tokenCount": 2320
     },
     "/declarations/rhino/i18n.d.ts": {
-      "sha256": "547ce5fa0dd0706deb63ef266dc8e061e4e62a641088094bff4119f9b1cc21e4",
+      "sha256": "93fa99f68e6042eb37bdb8cd7d39ddf300d9439f10995a49958b4cf0d5a995f7",
       "tokenCount": 621
     },
     "/declarations/rhino/images.d.ts": {
-      "sha256": "8161245bf0f126a65a801a3e2829a6ffd8903651803f10fd1e41ff132345460f",
-      "tokenCount": 2126
+      "sha256": "9c71b6ddfacf43c8dbeb2eddc4c5a0966df7ea46a9e2450e5ec05972267744c5",
+      "tokenCount": 2598
     },
     "/declarations/rhino/index.d.ts": {
-      "sha256": "68f14d87048f1d2c06b05cb248f264f31d0d3cc022d18f3f6f55b6b48227da1f",
+      "sha256": "27ec3a0aa2e7842534477da3afffa332c8af6bb8a3425ea84cb48f72a58dd404",
       "tokenCount": 928
     },
     "/declarations/rhino/init.d.ts": {
-      "sha256": "c9a9612f6cca16e4efd2223e9454722da78aa53519acfea5bb3120b91c32a7da",
-      "tokenCount": 6213
+      "sha256": "a47821621f78c665c4e7549e310051e30bfa68a3396b91ae77ca746e54f387fe",
+      "tokenCount": 7853
     },
     "/declarations/rhino/jvm-npm.d.ts": {
-      "sha256": "a4b8a220660213951042ee7e216c9b19d0e1f38780059c27813bda13e2ee6626",
-      "tokenCount": 261
+      "sha256": "31c3f0e5e570fea6dea155f3b7ab10dca253a7ad30f1e4c538dbb7cc4b9f4c87",
+      "tokenCount": 281
     },
     "/declarations/rhino/mathx.d.ts": {
-      "sha256": "43930c881412be358ba8f204bcf99e320394372b616b4eab2d2f09ed8be7abbd",
-      "tokenCount": 469
+      "sha256": "7fc84d5a8b1ce179d623450f04aa89ecf0f176438bbc1ee7894ff9880c2bd3cf",
+      "tokenCount": 569
     },
     "/declarations/rhino/media.d.ts": {
-      "sha256": "1044e6ff5d6c1cd3c84eceed743ab778fc81b29b51edb201718a98d81ed8eaf4",
+      "sha256": "23f707af0d88f00f6db129a20ea947919dc93374b6c0a7e1886c54c60a1710af",
       "tokenCount": 21
     },
     "/declarations/rhino/notice.d.ts": {
-      "sha256": "f0a530b844c2ef85182f61dc91b69050072c65736314b6e7784932d0ad8ddb39",
-      "tokenCount": 575
+      "sha256": "c0f415050170f03ae0bb844cb542b2f71bf7879747f3402410c2d76eae5654ab",
+      "tokenCount": 801
     },
     "/declarations/rhino/numberx.d.ts": {
-      "sha256": "46a12891b9a42045fb5e1b4bb7bc0150724c12b3a088e49f94c7c317206c44bc",
-      "tokenCount": 194
+      "sha256": "7df0f4abd8ebb8fe70e6a03ee25e50309606d3fa3bf596bade5206f52ab63ffe",
+      "tokenCount": 236
     },
     "/declarations/rhino/object-observe.d.ts": {
-      "sha256": "2e125eb2c90ce6d924d229db9dfc7cd368b97a9ce7414e9de454198cb3f60168",
+      "sha256": "9afacf8ed4c1d8ec72cd9b4d3a8b0258cbafd71611dc084c18a5922b3257ac9d",
       "tokenCount": 131
     },
     "/declarations/rhino/ocr.d.ts": {
-      "sha256": "4084fc9c6d098a797ff900c0a1904c712236f419c600583247f8430bcdf15a20",
-      "tokenCount": 978
+      "sha256": "027deee24ff5eac642e1eb2f1926de96a93fd822bd5c55f1b4fd4a20ccb3fcf0",
+      "tokenCount": 1306
     },
     "/declarations/rhino/opencc.d.ts": {
-      "sha256": "32aa4df1a4baa7afa6e06843330522acc24806a043953db0f6165ecd704b2192",
-      "tokenCount": 427
+      "sha256": "f6417db295efbfb7872cdd01ece587671fbce26bb1a9d0e03660c4863f7c0eb0",
+      "tokenCount": 387
     },
     "/declarations/rhino/plugins.d.ts": {
-      "sha256": "f0948b151141dd8a898851f5b4f6e3905ec2e783addaff9e231a198092570c1f",
-      "tokenCount": 179
+      "sha256": "85a73f96c878d332c7ffb2ebbe5869427033de48678a3cf9f2147891f859e706",
+      "tokenCount": 542
     },
     "/declarations/rhino/qrcode.d.ts": {
-      "sha256": "2458642d7be16b559e261ccc930f352f77f4f41492608660c160f126ad7f24f3",
-      "tokenCount": 359
+      "sha256": "7a49ca779a46193b4e06e73106de1116f1a884d2e1315c99ae62f529b3cf07ed",
+      "tokenCount": 825
     },
     "/declarations/rhino/recorder.d.ts": {
-      "sha256": "22a842acdbe0406f48c0bf5315263ef9f49b38b5baa48d45e88b2e60427c8278",
-      "tokenCount": 138
+      "sha256": "2fe49af6a539a11d70ec5356b659ac23400cd1ae23c3f537850ac767ba784b1d",
+      "tokenCount": 173
     },
     "/declarations/rhino/result-adapter.d.ts": {
-      "sha256": "d2ef8107ee57e39aa4bf57738ddd784882d43e9b351ca0e875e8d147e4684e17",
+      "sha256": "9dfe285b8149a40ec258abdd5f65ec2bc0e799e60e27f778223e8540dd9b0286",
       "tokenCount": 158
     },
     "/declarations/rhino/rhino.d.ts": {
-      "sha256": "d742dd64d90df91c3d5be6a5848b550539c1928030e36f9fcef290ffb621845e",
-      "tokenCount": 1154
+      "sha256": "30e8a607e6addec93c7436c98473c3ddc477a333a757ad73bf0125dd426378f2",
+      "tokenCount": 1087
     },
     "/declarations/rhino/root-automator.d.ts": {
-      "sha256": "817378173d072877c73d3022d47d8052b5b62671f95d6e834e658a0298f9266d",
-      "tokenCount": 785
+      "sha256": "5cd8ce605aeedb51324ceb094305af8041ab566063499eaedf35d0a59db8ab88",
+      "tokenCount": 803
     },
     "/declarations/rhino/s13n.d.ts": {
-      "sha256": "f33c517f999fb42cdd4a2c77794b91cce85d4ca0447b15eea3ee53482f266737",
-      "tokenCount": 134
+      "sha256": "64775d7d5babf465d70f28b031faa8544cde7601b2ed1304ef815746debfc181",
+      "tokenCount": 436
     },
     "/declarations/rhino/selector.d.ts": {
-      "sha256": "67248e81e3a5041846eebd7ef1b05b1c8b49b7ecf1d1c27252e83d02d2568ac5",
-      "tokenCount": 4204
+      "sha256": "992578fbc244f08c53969eb34cc874cd0e1d65ec56d9fb36ec166042eecfd8ed",
+      "tokenCount": 5101
     },
     "/declarations/rhino/sensors.d.ts": {
-      "sha256": "2c2260a4fd10717c311b1458ecfc6259e8580651596cefdb1acc187af4e58273",
-      "tokenCount": 935
+      "sha256": "3616dd4868b0e27c9f87ad407a4c5d2a3fbe2a6ebcaf61b652944cf214170661",
+      "tokenCount": 1013
     },
     "/declarations/rhino/shared.d.ts": {
-      "sha256": "b87f1400a8321a4c9e51b849cacb7eb34b67a21505a6ea7049ee253408c7528d",
+      "sha256": "c84ab06abe5e5bc35aa952c85944f18ab1503cb646f7cde1423ee4b47ca69605",
       "tokenCount": 456
     },
     "/declarations/rhino/shell.d.ts": {
-      "sha256": "73260efb97f6b40e95e191f49d73331c811b9e100ca4ec9a1d7aa1b7302ed2e9",
-      "tokenCount": 245
+      "sha256": "926b1994885929ca6380b9019062afd188507a5da5811a53a0de27d4d3643a9c",
+      "tokenCount": 1039
     },
     "/declarations/rhino/shizuku.d.ts": {
-      "sha256": "fbe15ca55b98c4a4e6760f4bf11e599304bca4d98dd7063af76c9b2385536d01",
-      "tokenCount": 58
+      "sha256": "6e50cddb6c22dba0ad06ce62011168421914e57b44a12101702136e3d646087c",
+      "tokenCount": 391
     },
     "/declarations/rhino/storages.d.ts": {
-      "sha256": "33807783f048221a4eceec4ba0fa3b8bda188d4647b48693cd2e2e7d3da36908",
-      "tokenCount": 96
+      "sha256": "3014f6ce7de2e062c3a70e83ae6d4685ff9c37a37a1375be1b28d772f4a3d915",
+      "tokenCount": 224
     },
     "/declarations/rhino/tasks.d.ts": {
-      "sha256": "48783d65a05cf57744ad68f3377244d3ff1784d3913d0f7192fa39665f440d59",
-      "tokenCount": 484
+      "sha256": "28e393fb2c1c39823f3bd5ed78950feba4ba2ef4b31cd4f483ff0e1399b093db",
+      "tokenCount": 1612
     },
     "/declarations/rhino/threads.d.ts": {
-      "sha256": "4da7af6d82797f89a7e7b0ef69f15bd6d89d208c121f64754993db5fba42ecf1",
-      "tokenCount": 183
+      "sha256": "4b087aa75ab1a6f8390d02c495dfdb8a6750446e1435375d0ccfd2010130c0b0",
+      "tokenCount": 350
     },
     "/declarations/rhino/timers.d.ts": {
-      "sha256": "c59fb51934c1ebcf89aacef36462fdaa064248d4e231a9d94645a4ad1b1200ee",
-      "tokenCount": 155
+      "sha256": "a16f459a980176953181df8a3aa778d91bc37ccfe731ead017e92eb8054058dd",
+      "tokenCount": 300
     },
     "/declarations/rhino/toast.d.ts": {
-      "sha256": "e2ca024f13381283d94fb006b526b32658cfc7772602a6247f63cc75d37bedbf",
-      "tokenCount": 66
+      "sha256": "e2390dbe5a3753cd0e738e1434f35444b7064c70c430cd07d1e884590d3b38f2",
+      "tokenCount": 81
     },
     "/declarations/rhino/ui.d.ts": {
-      "sha256": "9f7fc35b958405b2d98eecc19caa660dd91b1b549b21d8a90ddd41d57fa39a5c",
-      "tokenCount": 915
+      "sha256": "e93dbba9c2490a12791a5dce2625d9e6033ea2946b67328d88ff12dd8b00d0b9",
+      "tokenCount": 1092
     },
     "/declarations/rhino/util.d.ts": {
-      "sha256": "328f2e9ecb47172eb40b59cd57e8ab0cc38bf858b282404d6f7c2ad086d34627",
-      "tokenCount": 1378
+      "sha256": "cace0e72f9b19145a66dfbb10ef9f20ab327ff8bb2616524e97ca5aa541b2e7b",
+      "tokenCount": 1653
     },
     "/declarations/rhino/web.d.ts": {
-      "sha256": "9c43b91fdcfcafee3eb4f992a7120c2528b7c9b5dc30f2613c1e189f0721104e",
-      "tokenCount": 228
+      "sha256": "fb825f1da25a0771f4f3d0fe685c2e22902306b56abe2eab4d5f8c96694fa9dd",
+      "tokenCount": 309
     }
   },
   "scanner": {

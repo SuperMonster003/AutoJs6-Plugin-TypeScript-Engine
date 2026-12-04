@@ -9,6 +9,7 @@
 ###### 2026/12/03
 
 * `Feature` Instructions in Plugin Center, in five parts: getting started, main features, using it in scripts, requirements and FAQ
+* `Fix` Rhino TypeScript scripts failing to compile (cannot find name) when they use globals such as ai, imgui, pdf and sqlite; these globals are now typed as any, without type checking
 * `Improvement` Links to the AutoJs6 documentation in the built-in TypeScript declarations for Rhino scripts and in the configuration document now point to GitHub Pages (supermonster003.github.io/AutoJs6-Documentation)
 * `Dependency` Upgraded AutoJs6 TypeScript Declarations (@sm003/autojs6-dts) version 2.1.3 -> 4.88.0
 

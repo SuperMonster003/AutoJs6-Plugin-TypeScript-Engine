@@ -69,7 +69,12 @@ class R2DeclarationDistributionTest {
         val tamperedDescriptors = listOf(
             RHINO_SOURCE.replace(
                 EXPECTED_RHINO_SOURCE,
-                "https://registry.npmjs.org/@sm003/autojs6-dts/-/autojs6-dts-2.1.4.tgz",
+                "https://registry.npmjs.org/@sm003/autojs6-dts/-/autojs6-dts-4.88.1.tgz",
+            ),
+            RHINO_SOURCE.replace("autojs6-rhino-modules-v3", "autojs6-rhino-modules-v2"),
+            RHINO_SOURCE.replace(
+                "\"kind\":\"npm-tarball-projection\"",
+                "\"kind\":\"npm-tarball-projection-with-plugin-supplement\"",
             ),
             RHINO_SOURCE.replace(EXPECTED_RHINO_SHA1, "0".repeat(40)),
             RHINO_SOURCE.replace(EXPECTED_RHINO_SHA256, "0".repeat(64)),
@@ -205,19 +210,19 @@ class R2DeclarationDistributionTest {
 
     private companion object {
         const val EXPECTED_RHINO_SOURCE =
-            "https://registry.npmjs.org/@sm003/autojs6-dts/-/autojs6-dts-2.1.3.tgz"
-        const val EXPECTED_RHINO_SHA1 = "20be1a50a9d029b150c99939c9f307dfebdf5abf"
+            "https://registry.npmjs.org/@sm003/autojs6-dts/-/autojs6-dts-4.88.0.tgz"
+        const val EXPECTED_RHINO_SHA1 = "80846439b938dc81307215032525c5d155284465"
         const val EXPECTED_RHINO_SHA256 =
-            "ecc90a666c4383060d712a478752f9273534605add0f921e1537187f4386983c"
+            "f060671c2c469fc186fd33d0abc8d5cebba9a399e6ef47a29379a2525fc064c1"
         const val EXPECTED_RHINO_INTEGRITY =
-            "sha512-0k5z1il4at5C4uIDOAjFZmg6yTk8qsooahniDlc1flKOLl2AN6xTJELyddb+" +
-                "yv4HRrTXRpCruhSz4pY40aLTjQ=="
+            "sha512-TUIl1DEogJZ2s2Ed6SXHDeW9brpLQ6baVxpgYpipjDI6sQ9ecY" +
+                "3YQuaw+vq9VKIN10AHar7MVcudKScKFG3lfw=="
         const val RHINO_SOURCE =
-            "{\"kind\":\"npm-tarball-projection-with-plugin-supplement\",\"package\":\"@sm003/autojs6-dts\"," +
-                "\"version\":\"2.1.3\",\"source\":\"$EXPECTED_RHINO_SOURCE\"," +
+            "{\"kind\":\"npm-tarball-projection\",\"package\":\"@sm003/autojs6-dts\"," +
+                "\"version\":\"4.88.0\",\"source\":\"$EXPECTED_RHINO_SOURCE\"," +
                 "\"sha1\":\"$EXPECTED_RHINO_SHA1\",\"sha256\":\"$EXPECTED_RHINO_SHA256\"," +
                 "\"integrity\":\"$EXPECTED_RHINO_INTEGRITY\"," +
-                "\"conversion\":\"autojs6-rhino-modules-v2\",\"license\":\"MPL-2.0\"," +
+                "\"conversion\":\"autojs6-rhino-modules-v3\",\"license\":\"MPL-2.0\"," +
                 "\"licenseFile\":\"licenses/rhino/MPL-2.0.txt\"," +
                 "\"noticeFile\":\"notices/rhino-source.txt\"}"
         const val COMPILER_DISTRIBUTION_FINGERPRINT =

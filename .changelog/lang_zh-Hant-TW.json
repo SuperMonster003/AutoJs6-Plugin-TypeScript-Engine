@@ -11,6 +11,9 @@
       "feature": [
         "外掛中心使用說明, 分為開始使用, 主要功能, 在指令碼中使用, 執行需求與常見問題五部分"
       ],
+      "fix": [
+        "Rhino 的 TypeScript 指令碼使用 ai, imgui, pdf, sqlite 等全域物件時編譯失敗 (找不到名稱) 的問題, 這些物件現在按 any 處理, 不做型別檢查"
+      ],
       "improvement": [
         "Rhino 指令碼內建的 TypeScript 宣告與設定文件中的 AutoJs6 文件連結改為 GitHub Pages 上的位址 (supermonster003.github.io/AutoJs6-Documentation)"
       ],

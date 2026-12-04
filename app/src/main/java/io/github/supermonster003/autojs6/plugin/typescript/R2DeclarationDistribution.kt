@@ -595,7 +595,7 @@ private data class DeclarationGenerator(
         }
 
         private const val EXPECTED_ID = "autojs6-plugin-typescript-engine"
-        private const val EXPECTED_VERSION = 8
+        private const val EXPECTED_VERSION = 9
         private const val FINGERPRINT_DOMAIN =
             "autojs6.typescript.declarations.generator.v1\n"
         private val KEYS = setOf("id", "version", "fingerprint")
@@ -740,14 +740,14 @@ private data class RhinoDeclarationSource(
     companion object {
         fun parse(value: Map<String, Any?>): RhinoDeclarationSource {
             value.requireExactKeys(KEYS, "Rhino declaration source")
-            require(value.requireString("kind") == "npm-tarball-projection-with-plugin-supplement")
+            require(value.requireString("kind") == "npm-tarball-projection")
             require(value.requireString("package") == "@sm003/autojs6-dts")
-            require(value.requireString("version") == "2.1.3")
+            require(value.requireString("version") == "4.88.0")
             val source = value.requireString("source")
             val sha1 = value.requireString("sha1")
             val sha256 = value.requireLowerSha256("sha256")
             val integrity = value.requireString("integrity")
-            require(value.requireString("conversion") == "autojs6-rhino-modules-v2")
+            require(value.requireString("conversion") == "autojs6-rhino-modules-v3")
             require(value.requireString("license") == "MPL-2.0")
             val licenseFile = value.requireString("licenseFile")
             val noticeFile = value.requireString("noticeFile")
@@ -768,13 +768,13 @@ private data class RhinoDeclarationSource(
         }
 
         private const val EXPECTED_SOURCE =
-            "https://registry.npmjs.org/@sm003/autojs6-dts/-/autojs6-dts-2.1.3.tgz"
-        private const val EXPECTED_SHA1 = "20be1a50a9d029b150c99939c9f307dfebdf5abf"
+            "https://registry.npmjs.org/@sm003/autojs6-dts/-/autojs6-dts-4.88.0.tgz"
+        private const val EXPECTED_SHA1 = "80846439b938dc81307215032525c5d155284465"
         private const val EXPECTED_SHA256 =
-            "ecc90a666c4383060d712a478752f9273534605add0f921e1537187f4386983c"
+            "f060671c2c469fc186fd33d0abc8d5cebba9a399e6ef47a29379a2525fc064c1"
         private const val EXPECTED_INTEGRITY =
-            "sha512-0k5z1il4at5C4uIDOAjFZmg6yTk8qsooahniDlc1flKOLl2AN6xTJELyddb+" +
-                "yv4HRrTXRpCruhSz4pY40aLTjQ=="
+            "sha512-TUIl1DEogJZ2s2Ed6SXHDeW9brpLQ6baVxpgYpipjDI6sQ9ecY" +
+                "3YQuaw+vq9VKIN10AHar7MVcudKScKFG3lfw=="
         private val KEYS = setOf(
             "kind",
             "package",

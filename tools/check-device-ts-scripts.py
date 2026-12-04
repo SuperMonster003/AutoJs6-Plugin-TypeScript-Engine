@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runs small TypeScript scripts through a real AutoJs6 host on one device (0.7.1 checks).
+"""Runs small TypeScript scripts through a real AutoJs6 host on one device (0.7.1 / 0.7.2 checks).
 
 The scripts are pushed to /sdcard/Download/ts-engine-check and run by AutoJs6's
 RunIntentActivity, after bringing AutoJs6 to the foreground. Each case prints one
@@ -8,6 +8,10 @@ line: PASS / FAIL, its name and the key values. Nothing secret is printed.
 Cases:
   debugging  a Rhino .ts calling debugging.waitForAttach(1) compiles and runs
              (needs a host with the debugging module, AutoJs6 6.8.1 or later)
+  compose    a Rhino .ts typed against the Compose declarations (compose, ComposeError)
+             compiles and runs; the Compose UI plugin itself is not needed
+  any-globals  a Rhino .ts using globals typed as any (ai, imgui, pdf, sqlite) compiles
+             and runs; with declarations 2.1.3 it failed with TS2304
   plain      a Rhino .ts without debugging still compiles and runs
   old-webview  (with --expect-old-webview) the plain script does not run and the
              host log shows the "Android System WebView" requirement error
@@ -41,6 +45,16 @@ SCRIPTS = {
         "const probeAttached: boolean = debugging.waitForAttach(1);",
         "const probeKinds: string = [typeof debugging.on, typeof $debugging.isAttached].join('/');",
         f"files.write('{DIRECTORY}/debugging.result', 'ran ' + probeAttached + ' ' + probeKinds);",
+    ],
+    "compose.ts": [
+        "const probeCompose: Internal.Compose = compose;",
+        "const probeAvailable: boolean = probeCompose.isAvailable();",
+        "const probeComposeKinds: string = [typeof probeAvailable, typeof probeCompose.memo, typeof ComposeError].join('/');",
+        f"files.write('{DIRECTORY}/compose.result', 'ran ' + probeComposeKinds);",
+    ],
+    "any-globals.ts": [
+        "const probeAnyKinds: string[] = [typeof ai, typeof imgui, typeof pdf, typeof sqlite];",
+        f"files.write('{DIRECTORY}/any-globals.result', 'ran ' + probeAnyKinds.length);",
     ],
     "plain.ts": [
         "const probeSum: number = [1, 2, 3].reduce((total: number, value: number) => total + value, 0);",
@@ -148,6 +162,8 @@ def main() -> int:
     else:
         for case, script, expected in (
             ("debugging", "debugging.ts", "ran false function/function"),
+            ("compose", "compose.ts", "ran boolean/function/function"),
+            ("any-globals", "any-globals.ts", "ran 4"),
             ("plain", "plain.ts", "ran 6"),
         ):
             run_script(serial, script)

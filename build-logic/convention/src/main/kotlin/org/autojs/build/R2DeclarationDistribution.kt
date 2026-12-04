@@ -66,13 +66,13 @@ object R2DeclarationDistribution {
 
     const val MANIFEST_FILE_NAME = "distribution.json"
     const val GENERATOR_ID = "autojs6-plugin-typescript-engine"
-    const val GENERATOR_VERSION = 8
+    const val GENERATOR_VERSION = 9
     const val MANIFEST_SCHEMA_VERSION = 2
 
     private val STABLE_TYPESCRIPT_6_VERSION = Regex("6\\.\\d+\\.\\d+")
     private const val RHINO_PACKAGE = "@sm003/autojs6-dts"
-    private const val RHINO_VERSION = "2.1.3"
-    private const val RHINO_CONVERSION = "autojs6-rhino-modules-v2"
+    private const val RHINO_VERSION = "4.88.0"
+    private const val RHINO_CONVERSION = "autojs6-rhino-modules-v3"
     private const val DECLARATION_RELEASE_PACKAGE =
         "autojs6-plugin-typescript-engine-declarations"
     private const val NODE_SOURCE_KIND = "plugin-bundled-declaration-layer"
@@ -91,9 +91,11 @@ object R2DeclarationDistribution {
         "aj6-int-barcode.d.ts",
         "aj6-int-base64.d.ts",
         "aj6-int-colors.d.ts",
+        "aj6-int-compose.d.ts",
         "aj6-int-console.d.ts",
         "aj6-int-continuation.d.ts",
         "aj6-int-crypto.d.ts",
+        "aj6-int-debugging.d.ts",
         "aj6-int-device.d.ts",
         "aj6-int-dialogs.d.ts",
         "aj6-int-engines.d.ts",
@@ -133,8 +135,17 @@ object R2DeclarationDistribution {
         "aj6-int-util.d.ts",
         "aj6-int-web.d.ts",
     )
+
+    // Conversion v3: the Compose JSX intrinsic regions of this file become compose-jsx.d.ts.
+    // The rest of the file redeclares the compiler-owned TSX factory and XML intrinsics.
+    private const val RHINO_COMPOSE_JSX_SOURCE_NAME = "aj6-jsx-element-extension.d.ts"
+    private val RHINO_COMPOSE_JSX_REGIONS = listOf(
+        "autojs6-compose-jsx:v1",
+        "autojs6-compose-interop-jsx:f2",
+        "autojs6-compose-jsx:v2",
+    )
     private val RHINO_REQUIRED_ARCHIVE_PATHS = (
-        RHINO_DECLARATION_SOURCE_NAMES.map { name ->
+        (RHINO_DECLARATION_SOURCE_NAMES + RHINO_COMPOSE_JSX_SOURCE_NAME).map { name ->
             "$RHINO_DECLARATION_SOURCE_ROOT$name"
         } + "package/LICENSE"
         ).sorted()
@@ -450,7 +461,7 @@ object R2DeclarationDistribution {
                 "totalBytes" to lock.common.declarationTotalBytes,
             ),
             "rhino" to mapOf(
-                "kind" to "npm-tarball-projection-with-plugin-supplement",
+                "kind" to "npm-tarball-projection",
                 "package" to lock.rhino.packageName,
                 "version" to lock.rhino.version,
                 "source" to lock.rhino.source.toASCIIString(),
@@ -514,9 +525,9 @@ object R2DeclarationDistribution {
             "string(): string;",
         ).forEach { marker -> requireMarker(http, marker, "HTTP") }
         listOf(
-            "interface Images {",
+            "interface Images extends EventEmitter\$ {",
             "captureScreen(): ImageWrapper;",
-            "read(path: string): ImageWrapper;",
+            "read(path: string, isStrict?: boolean): ImageWrapper | null;",
             "pixel(image: ImageWrapper, x: number, y: number): ColorInt;",
             "recycle(...images: ImageWrapper[]): boolean;",
             "public width: number;",
@@ -531,10 +542,10 @@ object R2DeclarationDistribution {
         ).forEach { marker -> requireMarker(ui, marker, "UI") }
         listOf(
             "interface Toast {",
-            "(text: string | any, isLong?: Toast.IsLong, isForcible?: Toast.IsForcible): void;",
+            "(text?: any, isLong?: Toast.IsLong, isForcible?: Toast.IsForcible): void;",
             "dismissAll(): void;",
-            "type IsLong = 'long' | 'l' | 'short' | 's' | boolean;",
-            "type IsForcible = 'forcible' | 'f' | boolean;",
+            "type IsLong = 'long' | 'l' | 'short' | 's' | 'forcible' | 'f' | boolean | number;",
+            "type IsForcible = 'forcible' | 'f' | 'long' | 'l' | 'short' | 's' | boolean | number;",
         ).forEach { marker -> requireMarker(toast, marker, "toast") }
         listOf(
             "declare let HEIGHT: number;",
@@ -542,7 +553,7 @@ object R2DeclarationDistribution {
             "declare function sleep(millis: number): void;",
             "declare function sleep(millisMin: number, millisMax: number): void;",
             "declare function sleep(millis: number, bounds: string): void;",
-            "declare function toastLog(msg: string | any, isLong?: Toast.IsLong, isForcible?: Toast.IsForcible): void;",
+            "declare function toastLog(msg?: any, isLong?: Toast.IsLong, isForcible?: Toast.IsForcible): void;",
         ).forEach { marker -> requireMarker(globals, marker, "globals") }
         listOf(
             "declare let automator: Internal.Automator;",
@@ -553,6 +564,11 @@ object R2DeclarationDistribution {
             "declare let \$ui: Internal.UI;",
             "declare let toast: Internal.Toast;",
             "declare let \$toast: Internal.Toast;",
+            "declare let compose: Internal.Compose;",
+            "declare let \$compose: Internal.Compose;",
+            "declare const ComposeError: Internal.ComposeErrorConstructor;",
+            "declare let debugging: Internal.Debugging;",
+            "declare let \$debugging: Internal.Debugging;",
         ).forEach { marker -> requireMarker(init, marker, "init") }
 
         val projected = TreeMap<String, ByteArray>()
@@ -569,22 +585,12 @@ object R2DeclarationDistribution {
                 fail("Projected Rhino declaration path is duplicated: $targetName")
             }
         }
-        LOCAL_SUPPLEMENTS.forEach { spec ->
-            val supplement = localSupplement(spec)
-            spec.files.forEach { name ->
-                val source = supplement.getValue(name)
-                    .decodeUtf8("${spec.label} declaration supplement $name")
-                val transformed = source.lineSequence()
-                    .filterNot { it.trimStart().startsWith("/// <reference") }
-                    .joinToString("\n").trimEnd() + "\n"
-                // Match the bounded Rhino profile's native-type policy while preserving
-                // checking in user sources, including Compose props and callback types.
-                val bytes = ("// @ts-nocheck\n" + transformed).toByteArray(StandardCharsets.UTF_8)
-                val target = name.removePrefix("aj6-int-")
-                if (projected.put(target, bytes) != null) {
-                    fail("${spec.label} supplement collides with a Rhino declaration: $target")
-                }
-            }
+        val composeJsx = createRhinoComposeJsx(
+            inputs.getValue("$RHINO_DECLARATION_SOURCE_ROOT$RHINO_COMPOSE_JSX_SOURCE_NAME")
+                .decodeUtf8("Rhino Compose JSX declarations"),
+        )
+        if (projected.put("compose-jsx.d.ts", composeJsx.toByteArray(StandardCharsets.UTF_8)) != null) {
+            fail("Projected Compose JSX declaration collides with a Rhino declaration")
         }
         val index = createRhinoProjectionIndex(projected.keys)
         if (
@@ -606,14 +612,16 @@ object R2DeclarationDistribution {
             .filterNot { line -> line.trimStart().startsWith("/// <reference") }
             .joinToString("\n")
             .trimEnd() + "\n"
-        val compatible = when (sourceName) {
-            "aj6-int-array-observe.d.ts" -> withoutReferences.replaceExactly(
-                oldValue = "declare interface Array {",
-                newValue = "declare interface Array<T> {",
-                description = "Rhino Array.observe generic compatibility",
-            )
-            "aj6-int-rhino.d.ts" -> stripConflictingRhinoBuiltins(withoutReferences)
-            else -> withoutReferences
+        // Conversion v3: 4.88.0 no longer redeclares Array, the typed-array classes or the
+        // Error constructor, so these markers must stay absent instead of being rewritten.
+        listOf(
+            "declare interface Array {",
+            "declare class ArrayBuffer ",
+            "declare let Error:",
+        ).forEach { marker ->
+            if (withoutReferences.contains(marker)) {
+                fail("Pinned Rhino declaration $sourceName redeclares a builtin: $marker")
+            }
         }
         return buildString {
             // The public package targets TypeScript 4.3 and references Android/JVM declaration
@@ -621,52 +629,46 @@ object R2DeclarationDistribution {
             // diagnostics inside the trusted .d.ts files does not disable strict checking for
             // user source files; skipLibCheck remains false in the compiler authority.
             append("// @ts-nocheck\n")
-            append("// Generated from @sm003/autojs6-dts@2.1.3: ")
+            append("// Generated from $RHINO_PACKAGE@$RHINO_VERSION: ")
             append(sourceName)
             append(".\n")
-            append(compatible)
+            append(withoutReferences)
         }
     }
 
-    private fun stripConflictingRhinoBuiltins(source: String): String {
-        var result = source
-        listOf(
-            "ArrayBuffer",
-            "Int8Array",
-            "Uint8Array",
-            "Uint8ClampedArray",
-            "Int16Array",
-            "Uint16Array",
-            "Int32Array",
-            "Uint32Array",
-            "Float32Array",
-            "Float64Array",
-            "DataView",
-        ).forEach { typeName ->
-            val declaration = Regex(
-                "(?m)^declare class ${Regex.escape(typeName)} extends [^\\n]+ \\{\\n}\\n?",
-            )
-            val matches = declaration.findAll(result).toList()
-            if (matches.size != 1) {
-                fail(
-                    "Pinned Rhino declaration must contain exactly one conflicting " +
-                        "$typeName declaration; found ${matches.size}",
-                )
+    private fun createRhinoComposeJsx(source: String): String {
+        val normalized = source
+            .replace("\r\n", "\n")
+            .replace('\r', '\n')
+        return buildString {
+            // Only the Compose intrinsic regions are projected. The rest of the source file
+            // redeclares the TSX factory and XML intrinsics that the compiler profile owns.
+            append("// @ts-nocheck\n")
+            append("// Generated from $RHINO_PACKAGE@$RHINO_VERSION: ")
+            append(RHINO_COMPOSE_JSX_SOURCE_NAME)
+            append(" (Compose regions).\n")
+            RHINO_COMPOSE_JSX_REGIONS.forEach { region ->
+                val quoted = Regex.escape(region)
+                val pattern = Regex("(?ms)^// <$quoted>\$.*?^// </$quoted>\$")
+                val matches = pattern.findAll(normalized).toList()
+                if (matches.size != 1) {
+                    fail(
+                        "Pinned Rhino declaration must contain exactly one Compose JSX " +
+                            "region $region; found ${matches.size}",
+                    )
+                }
+                append(matches.single().value)
+                append("\n")
             }
-            result = declaration.replaceFirst(result, "")
         }
-        return result.replaceExactly(
-            oldValue = "// @ts-ignore\ndeclare let Error: AutoJsError;\n",
-            newValue = "",
-            description = "Rhino Error constructor compatibility",
-        )
     }
 
     private fun createRhinoProjectionIndex(moduleNames: Collection<String>): String = buildString {
         append("/**\n")
         append(" * AutoJs6 Rhino declaration profile.\n")
-        append(" * Public @sm003/autojs6-dts@2.1.3 projection with bundled Compose and debugging supplements.\n")
-        append(" * See notices/rhino-source.txt for the separate source identities.\n")
+        append(" * Public $RHINO_PACKAGE@$RHINO_VERSION projection; compose-jsx.d.ts holds the Compose\n")
+        append(" * intrinsic regions of $RHINO_COMPOSE_JSX_SOURCE_NAME from the same package.\n")
+        append(" * See notices/rhino-source.txt for the source identity.\n")
         append(" */\n")
         moduleNames.sorted().forEach { name ->
             append("/// <reference path=\"./")
@@ -876,18 +878,6 @@ object R2DeclarationDistribution {
         append("}\n")
     }
 
-    private fun String.replaceExactly(
-        oldValue: String,
-        newValue: String,
-        description: String,
-    ): String {
-        val first = indexOf(oldValue)
-        if (first < 0 || first != lastIndexOf(oldValue)) {
-            fail("Pinned declaration does not contain exactly one $description marker")
-        }
-        return replaceRange(first, first + oldValue.length, newValue)
-    }
-
     private fun requireMarker(source: String, marker: String, description: String) {
         if (marker !in source) {
             fail("Pinned Rhino $description declaration surface is missing: $marker")
@@ -903,56 +893,9 @@ object R2DeclarationDistribution {
             "Integrity: ${lock.digests.integrity}\n" +
             "Conversion: ${lock.conversion}\n" +
             "License: ${lock.license}\n" +
-            LOCAL_SUPPLEMENTS.joinToString(separator = "") { spec ->
-                "\nPlugin-bundled ${spec.label} declaration supplement:\n" +
-                    localSupplement(spec).getValue("source.json")
-                        .decodeUtf8("${spec.label} source notice")
-            }
+            "Compose JSX: compose-jsx.d.ts holds the Compose intrinsic regions of " +
+            "$RHINO_COMPOSE_JSX_SOURCE_NAME from the same package.\n"
         ).toByteArray(StandardCharsets.UTF_8)
-
-    /**
-     * Rhino declarations that the pinned 2.1.3 npm projection cannot provide, vendored from an
-     * explicit declarations checkout by `tools/sync-*-declarations.py` ("local integration
-     * snapshot, not an npm release"). A supplement is removed when the npm lock moves to a
-     * release that declares the same module; its globals would otherwise be declared twice.
-     */
-    private class LocalSupplement(
-        val label: String,
-        val resourceDirectory: String,
-        val files: List<String>,
-    )
-
-    private val LOCAL_SUPPLEMENTS = listOf(
-        LocalSupplement("Compose", "r2-compose", listOf("aj6-int-compose.d.ts", "compose-jsx.d.ts")),
-        // AutoJs6 6.8.1 debugging / $debugging (3-Probe Debugger); Rhino scripts only, Node.js
-        // scripts use the inspector module instead.
-        LocalSupplement("debugging", "r2-debugging", listOf("aj6-int-debugging.d.ts")),
-    )
-
-    private fun localSupplement(spec: LocalSupplement): Map<String, ByteArray> {
-        val label = spec.label
-        fun resource(name: String): ByteArray = R2DeclarationDistribution::class.java
-            .getResourceAsStream("/${spec.resourceDirectory}/$name")?.use { it.readBytes() }
-            ?: fail("Missing bundled $label declaration resource: $name")
-        val source = resource("source.json")
-        val metadata = JsonSlurper().parse(source) as? Map<*, *>
-            ?: fail("Invalid $label supplement source metadata")
-        if (metadata["license"] != LICENSE ||
-            metadata["distribution"] != "local integration snapshot, not an npm release") {
-            fail("Invalid $label supplement provenance")
-        }
-        val hashes = metadata["files"] as? Map<*, *>
-            ?: fail("$label supplement hashes are missing")
-        val names = spec.files.toSet()
-        if (hashes.keys != names) fail("Unexpected $label supplement source inventory")
-        return names.associateWith { name ->
-            val bytes = resource(name)
-            val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
-                .joinToString("") { "%02x".format(it.toInt() and 0xff) }
-            if (hashes[name] != digest) fail("$label supplement digest mismatch: $name")
-            bytes
-        } + ("source.json" to source)
-    }
 
     private fun nodeNotice(
         lock: NodeLock,

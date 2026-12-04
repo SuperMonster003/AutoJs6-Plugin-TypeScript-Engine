@@ -128,10 +128,24 @@ class R2DeclarationDistributionTest {
         )
         assertFalse("JSX expressions must not be branded as XML", index.contains("type Element = AutoJs6Tsx.Element;"))
         val composeJsx = rhinoFiles.getValue("layers/rhino/compose-jsx.d.ts").toString(StandardCharsets.UTF_8)
+        assertTrue(composeJsx.startsWith("// @ts-nocheck\n"))
         assertTrue(composeJsx.contains("\"compose:Column\""))
-        assertTrue(composeJsx.contains("declare let compose: Internal.Compose;"))
-        assertTrue(firstSnapshot.getValue("notices/rhino-source.txt").toString(StandardCharsets.UTF_8)
-            .contains("local integration snapshot, not an npm release"))
+        assertTrue(composeJsx.contains("\"compose:AndroidView\""))
+        assertTrue(composeJsx.contains("\"compose:Text\""))
+        assertFalse(
+            "Compose JSX projection must not redeclare the compiler-owned TSX factory",
+            composeJsx.contains("__autojs6Tsx") || composeJsx.contains("vertical:"),
+        )
+        val init = rhinoFiles.getValue("layers/rhino/init.d.ts").toString(StandardCharsets.UTF_8)
+        listOf(
+            "declare let compose: Internal.Compose;",
+            "declare const ComposeError: Internal.ComposeErrorConstructor;",
+            "declare let debugging: Internal.Debugging;",
+        ).forEach { marker -> assertTrue("init projection must contain $marker", init.contains(marker)) }
+        val notice = firstSnapshot.getValue("notices/rhino-source.txt").toString(StandardCharsets.UTF_8)
+        assertTrue(notice.contains("Package: @sm003/autojs6-dts@4.88.0"))
+        assertTrue(notice.contains("Conversion: autojs6-rhino-modules-v3"))
+        assertFalse(notice.contains("supplement"))
         val projection = rhinoFiles.values.joinToString("\n") { bytes ->
             bytes.toString(StandardCharsets.UTF_8)
         }
@@ -271,6 +285,57 @@ class R2DeclarationDistributionTest {
     }
 
     @Test
+    fun `conversion v3 rejects missing Compose regions and builtin redeclarations`() {
+        fun replaced(path: String, transform: (String) -> String) = validArchiveEntries().map { entry ->
+            if (entry.name == path) {
+                ArchiveSpec.file(path, transform(entry.data.toString(StandardCharsets.UTF_8)))
+            } else {
+                entry
+            }
+        }
+        val missingRegion = fixture(
+            "compose-region-missing",
+            replaced("package/declarations/autojs6/aj6-jsx-element-extension.d.ts") { text ->
+                text.replace("// </autojs6-compose-jsx:v2>", "")
+            },
+        )
+        assertThrows(R2DeclarationDistributionException::class.java) {
+            generate(missingRegion, temporaryFolder.newFolder("compose-region-missing-output"))
+        }
+        val duplicatedRegion = fixture(
+            "compose-region-duplicated",
+            replaced("package/declarations/autojs6/aj6-jsx-element-extension.d.ts") { text ->
+                text + "// <autojs6-compose-jsx:v1>\n// </autojs6-compose-jsx:v1>\n"
+            },
+        )
+        assertThrows(R2DeclarationDistributionException::class.java) {
+            generate(duplicatedRegion, temporaryFolder.newFolder("compose-region-duplicated-output"))
+        }
+        listOf(
+            "declare let Error: AutoJsError;\n",
+            "declare class ArrayBuffer extends Fixture.ArrayBuffer {\n}\n",
+            "declare interface Array {\n}\n",
+        ).forEachIndexed { index, redeclaration ->
+            val builtin = fixture(
+                "builtin-redeclaration-$index",
+                replaced("package/declarations/autojs6/aj6-int-rhino.d.ts") { text -> text + redeclaration },
+            )
+            assertThrows(R2DeclarationDistributionException::class.java) {
+                generate(builtin, temporaryFolder.newFolder("builtin-redeclaration-$index-output"))
+            }
+        }
+        val missingComposeGlobal = fixture(
+            "compose-global-missing",
+            replaced("package/declarations/autojs6/aj6-int-init.d.ts") { text ->
+                text.replace("declare let debugging: Internal.Debugging;\n", "")
+            },
+        )
+        assertThrows(R2DeclarationDistributionException::class.java) {
+            generate(missingComposeGlobal, temporaryFolder.newFolder("compose-global-missing-output"))
+        }
+    }
+
+    @Test
     fun `release version is independent from content cache fingerprints`() {
         val fixture = fixture("release-identity", validArchiveEntries())
         val currentOutput = temporaryFolder.newFolder("release-current-output")
@@ -393,13 +458,13 @@ class R2DeclarationDistributionTest {
             ),
             "rhino" to mapOf(
                 "package" to "@sm003/autojs6-dts",
-                "version" to "2.1.3",
-                "source" to "https://registry.npmjs.org/@sm003/autojs6-dts/-/autojs6-dts-2.1.3.tgz",
+                "version" to "4.88.0",
+                "source" to "https://registry.npmjs.org/@sm003/autojs6-dts/-/autojs6-dts-4.88.0.tgz",
                 "tarballBytes" to tarballBytes.size.toLong(),
                 "sha1" to digest("SHA-1", tarballBytes),
                 "sha256" to digest("SHA-256", tarballBytes),
                 "integrity" to "sha512-${Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-512").digest(tarballBytes))}",
-                "conversion" to "autojs6-rhino-modules-v2",
+                "conversion" to "autojs6-rhino-modules-v3",
                 "license" to "MPL-2.0",
                 "licenseEntry" to "package/LICENSE",
             ),
@@ -447,7 +512,7 @@ declare let WIDTH: number;
 declare function sleep(millis: number): void;
 declare function sleep(millisMin: number, millisMax: number): void;
 declare function sleep(millis: number, bounds: string): void;
-declare function toastLog(msg: string | any, isLong?: Toast.IsLong, isForcible?: Toast.IsForcible): void;
+declare function toastLog(msg?: any, isLong?: Toast.IsLong, isForcible?: Toast.IsForcible): void;
 """,
         ),
         ArchiveSpec.file(
@@ -468,9 +533,9 @@ declare namespace Http {
         ArchiveSpec.file(
             "package/declarations/autojs6/aj6-int-images.d.ts",
             """declare namespace Internal {
-  interface Images {
+  interface Images extends EventEmitter${'$'} {
     captureScreen(): ImageWrapper;
-    read(path: string): ImageWrapper;
+    read(path: string, isStrict?: boolean): ImageWrapper | null;
     pixel(image: ImageWrapper, x: number, y: number): ColorInt;
     recycle(...images: ImageWrapper[]): boolean;
   }
@@ -492,19 +557,24 @@ declare let ui: Internal.UI;
 declare let ${'$'}ui: Internal.UI;
 declare let toast: Internal.Toast;
 declare let ${'$'}toast: Internal.Toast;
+declare let compose: Internal.Compose;
+declare let ${'$'}compose: Internal.Compose;
+declare const ComposeError: Internal.ComposeErrorConstructor;
+declare let debugging: Internal.Debugging;
+declare let ${'$'}debugging: Internal.Debugging;
 """,
         ),
         ArchiveSpec.file(
             "package/declarations/autojs6/aj6-int-toast.d.ts",
             """declare namespace Internal {
   interface Toast {
-    (text: string | any, isLong?: Toast.IsLong, isForcible?: Toast.IsForcible): void;
+    (text?: any, isLong?: Toast.IsLong, isForcible?: Toast.IsForcible): void;
     dismissAll(): void;
   }
 }
 declare namespace Toast {
-  type IsLong = 'long' | 'l' | 'short' | 's' | boolean;
-  type IsForcible = 'forcible' | 'f' | boolean;
+  type IsLong = 'long' | 'l' | 'short' | 's' | 'forcible' | 'f' | boolean | number;
+  type IsForcible = 'forcible' | 'f' | 'long' | 'l' | 'short' | 's' | boolean | number;
 }
 """,
         ),
@@ -521,38 +591,49 @@ declare namespace Toast {
         ),
         ArchiveSpec.file(
             "package/declarations/autojs6/aj6-int-array-observe.d.ts",
-            """declare interface Array {
+            """declare interface ArrayConstructor {
   observe(object: object, handler: object): object;
 }
 """,
         ),
         ArchiveSpec.file(
             "package/declarations/autojs6/aj6-int-rhino.d.ts",
-            """declare class ArrayBuffer extends Fixture.ArrayBuffer {
+            """interface AutoJsError extends ErrorConstructor {}
+""",
+        ),
+        ArchiveSpec.file(
+            "package/declarations/autojs6/aj6-jsx-element-extension.d.ts",
+            """declare function __autojs6Tsx(type: unknown, props: unknown, ...children: unknown[]): unknown;
+declare namespace JSX {
+    interface IntrinsicElements {
+        vertical: AutoJs6Tsx.ContainerAttributes;
+    }
 }
-declare class Int8Array extends Fixture.Int8Array {
+
+// <autojs6-compose-jsx:v1>
+declare namespace JSX {
+    interface IntrinsicElements {
+        "compose:Column": Internal.ComposeProps<"Column">;
+        "compose:Text": Internal.ComposeProps<"Text">;
+    }
 }
-declare class Uint8Array extends Fixture.Uint8Array {
+// </autojs6-compose-jsx:v1>
+
+// <autojs6-compose-interop-jsx:f2>
+declare namespace JSX {
+    interface IntrinsicElements {
+        "compose:AndroidView": Internal.ComposeProps<"AndroidView">;
+    }
 }
-declare class Uint8ClampedArray extends Fixture.Uint8ClampedArray {
+// </autojs6-compose-interop-jsx:f2>
+
+// <autojs6-compose-jsx:v2>
+declare namespace JSX {
+    interface IntrinsicElements {
+        "compose:Box": Internal.ComposeProps<"Box">;
+    }
 }
-declare class Int16Array extends Fixture.Int16Array {
-}
-declare class Uint16Array extends Fixture.Uint16Array {
-}
-declare class Int32Array extends Fixture.Int32Array {
-}
-declare class Uint32Array extends Fixture.Uint32Array {
-}
-declare class Float32Array extends Fixture.Float32Array {
-}
-declare class Float64Array extends Fixture.Float64Array {
-}
-declare class DataView extends Fixture.DataView {
-}
-// @ts-ignore
-declare let Error: AutoJsError;
-interface AutoJsError extends ErrorConstructor {}
+// </autojs6-compose-jsx:v2>
 """,
         ),
         ArchiveSpec.file("package/unselected.txt", "not selected"),
@@ -693,9 +774,11 @@ interface AutoJsError extends ErrorConstructor {}
             "package/declarations/autojs6/aj6-int-barcode.d.ts",
             "package/declarations/autojs6/aj6-int-base64.d.ts",
             "package/declarations/autojs6/aj6-int-colors.d.ts",
+            "package/declarations/autojs6/aj6-int-compose.d.ts",
             "package/declarations/autojs6/aj6-int-console.d.ts",
             "package/declarations/autojs6/aj6-int-continuation.d.ts",
             "package/declarations/autojs6/aj6-int-crypto.d.ts",
+            "package/declarations/autojs6/aj6-int-debugging.d.ts",
             "package/declarations/autojs6/aj6-int-device.d.ts",
             "package/declarations/autojs6/aj6-int-dialogs.d.ts",
             "package/declarations/autojs6/aj6-int-engines.d.ts",

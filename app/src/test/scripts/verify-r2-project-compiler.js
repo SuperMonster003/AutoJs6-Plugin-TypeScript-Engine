@@ -1973,8 +1973,8 @@ const session = compose.mount(() => {
     }
 };
 
-// 0.7.1 (3-Probe Debugger Q149): the plugin-bundled debugging supplement declares the AutoJs6
-// 6.8.1 `debugging` / `$debugging` globals for Rhino scripts. A plain .ts entry must compile
+// 0.7.1 (3-Probe Debugger Q149): the Rhino projection declares the AutoJs6 6.8.1
+// `debugging` / `$debugging` globals for Rhino scripts (from @sm003/autojs6-dts since 0.7.2). A plain .ts entry must compile
 // under noEmitOnError and keep every call; wrong events, listeners and arguments must not emit.
 const verifyDebuggingDeclarationContract = async () => {
     const withSource = (source) => {
